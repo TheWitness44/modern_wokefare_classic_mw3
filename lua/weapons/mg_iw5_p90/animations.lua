@@ -1,7 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 (IW5) animations for P90 (MW3) (16 compiled sequences).
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end
@@ -67,7 +65,6 @@ SWEP.Animations.Hamr_Switch_Off = clip("viewmodel_p90_hamr_reflex_switch_off", 1
 SWEP.Animations.Hybrid_Scope_Up = clip("viewmodel_p90_hybrid_scope_up", 1.4667, {{Time = 0 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_lift_plr")}, {Time = 20 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_on_plr")}})
 SWEP.Animations.Hybrid_Scope_Down = clip("viewmodel_p90_hybrid_scope_down", 1.1, {{Time = 0 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_lift_plr")}, {Time = 11 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_off_plr")}})
 
--- === Akimbo Animation Set ===
 local function akClip(seq, frames, length, events)
     local natural = frames / 30
     return {Sequences = {seq}, Fps = 30 * natural / (length or natural), Length = natural, Events = events}

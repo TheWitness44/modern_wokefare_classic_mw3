@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3 Gold camo overrides: exact base _cmask + inverted furniture-only + whole-shell masks
 MWC_IW5_GOLD_OVERRIDES = {
     ["models/mwc/iw5_44magnum/44_magnum_iw5"] = {"cmask", "models/mwc/iw5_44magnum/44_magnum_iw5_gold_cmask", "models/mwc/iw5_44magnum/44_magnum_iw5_gold_nml"},
     ["models/mwc/iw5_aa12/aa12_iw5"] = {"cmask", "models/mwc/iw5_aa12/aa12_iw5_gold_cmask", "models/mwc/iw5_aa12/aa12_iw5_gold_nml"},

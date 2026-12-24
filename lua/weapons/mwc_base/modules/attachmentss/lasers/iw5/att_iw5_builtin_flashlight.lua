@@ -1,5 +1,3 @@
--- Base attachment for MW3 weapons whose own model carries a built-in weapon flashlight (G18 sight rail,
--- USP .45, MP7, FMG9 carry handle, XM25). Fitted by default in its own slot (RenderWithoutModel = true); the flashlight key toggles it.
 require("mwc_utils")
 
 ATTACHMENT.Base = "att_laser"
@@ -89,9 +87,6 @@ function ATTACHMENT:Render(weapon, _, flags)
     local muzId = mwc_utils.LookupAttachmentCached(vm, "muzzle")
     if type(muzId) ~= "number" then return end
 
-    -- both guns' lenses are read before either is lit: lighting one (its glow's Render, its projector's Update) leaves
-    -- the viewmodel's bones stale, and the next read rebuilds them without the akimbo pass, the left gun back where the
-    -- right hand's clip parks it (the viewmodel's Draw rebuilds them with the pass after)
     local refPos, refAng
     if self.BuiltinFlashlightBone then
         local bone = vm:LookupBone(self.BuiltinFlashlightBone)

@@ -1,5 +1,3 @@
--- MW3's sniper scopes: each sniper names its own scope in SWEP.IW5Scope = {Model, WorldModel, HideModel, LensMaterial,
--- Overlay, FOV, Size, AimPos, Icon}. Standalone cross-sniper scopes inherit from this file with UseWeaponIW5Scope = false.
 ATTACHMENT.Base = "att_optic"
 ATTACHMENT.Magnification = 6
 ATTACHMENT.GhostsVariableZoomFOVs = {25, 15, 8}

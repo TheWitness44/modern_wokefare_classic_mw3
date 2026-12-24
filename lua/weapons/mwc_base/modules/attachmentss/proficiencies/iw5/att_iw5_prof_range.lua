@@ -1,4 +1,3 @@
--- MW3 Range proficiency (specialty_longerrange): increases effective damage range by 25%.
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Range"
 ATTACHMENT.Description = "Increased effective damage range."

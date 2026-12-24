@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- Call of Duty: Modern Warfare 3's .44 Magnum (MW3) (iw5_44magnum_mp), built from authentic Saluki MW3 exports & IW5 zone stats.
 include("animations.lua")
 include("ads_motion.lua")
 include("customization.lua")
@@ -198,7 +197,6 @@ function SWEP:GetIdleAnimation()
     return "Idle"
 end
 
--- Akimbo hooks (mwc_iw4/akimbo.lua)
 function SWEP:CanAim()
     if self:IsAkimbo() then return false end
     return BaseClass().CanAim(self)

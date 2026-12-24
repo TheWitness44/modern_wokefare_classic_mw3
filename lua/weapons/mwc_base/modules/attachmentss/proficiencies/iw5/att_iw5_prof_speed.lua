@@ -1,4 +1,3 @@
--- MW3 Speed proficiency (specialty_lightweight): increases movement speed by 10%.
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Speed"
 ATTACHMENT.Description = "Faster movement speed."

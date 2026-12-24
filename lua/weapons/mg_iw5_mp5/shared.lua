@@ -280,7 +280,6 @@ function SWEP:GetIdleAnimation()
     return "Idle"
 end
 
--- === Akimbo Support (mwc_iw4/akimbo.lua) ===
 include("mwc_iw4/akimbo.lua")
 
 SWEP.AkimboSound = SWEP.Primary.Sound

@@ -1,4 +1,3 @@
--- MW3 Melee proficiency (specialty_fastermelee): increases melee attack and recovery speed by 25%.
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Melee"
 ATTACHMENT.Description = "Faster melee attack and recovery."

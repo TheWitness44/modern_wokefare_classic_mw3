@@ -1,14 +1,5 @@
 AddCSLuaFile()
 
--- Real-world XM25 CDTE 25x40mm HEAB programmable airburst grenade.
--- Analytic swept-trace ballistics (bypasses VPhysics 4000 u/s cap):
---   * Muzzle velocity: 210 m/s (8267.72 Source units/s)
---   * Real Earth gravity: 9.80665 m/s^2 (386.0886 u/s^2)
---   * Quadratic aerodynamic drag matched to 25x40mm ballistics:
---       100 m -> ~0.48 s, ~1.1 m drop
---       200 m -> ~0.97 s, ~4.6 m drop
---       300 m -> ~1.48 s, ~10.6 m drop
---       500 m -> ~2.56 s, ~31 m drop
 DEFINE_BASECLASS("mg_ghosts_gl_grenade")
 ENT.Base = "mg_ghosts_gl_grenade"
 ENT.Spawnable = false
@@ -23,10 +14,10 @@ ENT.DudSound = "grenade_bounce_flesh"
 if CLIENT then return end
 
 local UNITS_PER_METER = 1 / 0.0254
-local MUZZLE_SPEED = 210 * UNITS_PER_METER       -- 210 m/s = 8267.72 u/s
-local GRAVITY = 9.80665 * UNITS_PER_METER        -- 9.80665 m/s^2 = 386.0886 u/s^2
-local DRAG_PER_UNIT = 0.00022 * 0.0254           -- ~0.00022 / m quadratic drag
-local ARM_DIST = 5 * UNITS_PER_METER             -- 5 m minimum arming distance
+local MUZZLE_SPEED = 210 * UNITS_PER_METER
+local GRAVITY = 9.80665 * UNITS_PER_METER
+local DRAG_PER_UNIT = 0.00022 * 0.0254
+local ARM_DIST = 5 * UNITS_PER_METER
 local MAX_LIFETIME = 8
 local HULL_MIN = Vector(-1.5, -1.5, -1.5)
 local HULL_MAX = Vector(1.5, 1.5, 1.5)
@@ -57,7 +48,6 @@ function ENT:Initialize()
 end
 
 function ENT:PhysicsCollide()
-    -- Handled by swept TraceHull in Think() so 210 m/s never tunnels or hits VPhysics velocity clamp
 end
 
 function ENT:Think()
@@ -76,7 +66,6 @@ function ENT:Think()
     local vel = self.m_Vel
     local speed = vel:Length()
 
-    -- Real Earth gravity + quadratic aerodynamic drag
     local dragFactor = math.max(0, 1 - DRAG_PER_UNIT * speed * dt)
     vel = vel * dragFactor
     vel.z = vel.z - GRAVITY * dt
@@ -88,7 +77,6 @@ function ENT:Think()
     local owner = self:GetOwner()
     local filter = IsValid(owner) and {self, owner} or self
 
-    -- Check if we reach programmed airburst range during this tick
     local airDist = self.m_AirburstDist or 0
     local willAirburst = airDist > 0 and (self.m_Traveled + step >= airDist)
     local traceEnd = nextPos

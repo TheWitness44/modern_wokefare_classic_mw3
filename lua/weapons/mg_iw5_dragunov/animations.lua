@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's Dragunov (iw5_dragunov_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_dragunov_acog_ads_fire"] = 6,
     ["viewmodel_dragunov_fire"] = 11,

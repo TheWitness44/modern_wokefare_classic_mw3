@@ -1,4 +1,3 @@
--- MW3's Holographic Sight (viewmodel_eotech / weapon_eotech).
 require("mwc_scopes")
 
 ATTACHMENT.Base = "att_sight_1x"

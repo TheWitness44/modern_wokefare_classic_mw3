@@ -1,4 +1,3 @@
--- MW3's GP-25 underbarrel 40mm grenade launcher (viewmodel_gp25 / weapon_gp25).
 ATTACHMENT.Base = "att_underbarrel_gl"
 ATTACHMENT.Name = "GP-25 (MW3)"
 ATTACHMENT.Description = "An underbarrel 40mm grenade launcher for the AK-47. The underbarrel key switches to it."

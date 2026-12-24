@@ -1,5 +1,3 @@
--- Removes the PSO-1 scope on the MW3 Dragunov to aim with its built-in tangent iron sights.
----@diagnostic disable: undefined-global
 ATTACHMENT.Base = "att_sight"
 ATTACHMENT.Name = "Iron Sights"
 ATTACHMENT.Description = "Removes the PSO-1 scope to aim with the Dragunov's built-in iron sights."

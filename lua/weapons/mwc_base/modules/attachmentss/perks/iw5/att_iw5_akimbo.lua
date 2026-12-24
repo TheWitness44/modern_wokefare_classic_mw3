@@ -1,4 +1,3 @@
--- MW3 Akimbo attachment (uses mwc_iw4/akimbo.lua dual-wield system).
 ATTACHMENT.Base = "att_iw4_none_akimbo"
 ATTACHMENT.Name = "Akimbo (MW3)"
 ATTACHMENT.Description = "Hip fire two weapons independently. Disables aiming down sights."

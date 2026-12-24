@@ -1,8 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 Campaign (IW5) animations for AKS-74u (15 compiled sequences).
--- Sound events sit on the exact frames from the Saluki .cast notetracks.
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end
@@ -102,7 +99,6 @@ SWEP.Animations.Hybrid_Scope_Down = clip("viewmodel_ak74u_hybrid_scope_down", 1.
     {Time = 10 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_off_plr")}
 })
 
--- Akimbo animation set (Skorpion donor with mag flip-out reload)
 local akimboRaise = {
     {Time = 0, Callback = snd("raise")},
     {Time = 0, Callback = snd("raise_layer")}

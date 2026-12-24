@@ -1,11 +1,5 @@
 AddCSLuaFile()
 
--- Real-world USMC MK 153 SMAW — MK 3 Mod 0 HEDM (High-Explosive, Dual-Mode) 83mm rocket.
--- Features the dual-mode nose crush switch:
---   * Hard targets (armored vehicles, thick concrete/stone/metal) -> Quick / Instantaneous detonation
---   * Soft targets / light cover / thin walls (wood, plaster, drywall, glass, sandbags, doors, thin bunkers)
---     -> Penetrating Delay mode: punches through the wall/cover, travels ~0.7 m inside, and detonates
---        the full 83mm HE warhead INSIDE the room/behind cover after a ~15 ms fuse delay.
 ENT.Type = "anim"
 ENT.Base = "mg_iw4_missile"
 ENT.PrintName = "MK 3 HEDM"
@@ -41,11 +35,11 @@ local SOFT_MATS = {
 
 local VEHICLE_DAMAGE = 1250
 local OCCUPANT_DAMAGE = 650
-local AUTO_MAX_THICKNESS = 56   -- ~1.4 m max auto-breach wall thickness (handles angled thin walls)
-local DELAY_MAX_THICKNESS = 72  -- ~1.8 m max forced-delay breach thickness
-local INTERIOR_TRAVEL = 56      -- ~1.4 m travel past inner wall face before detonation
+local AUTO_MAX_THICKNESS = 56
+local DELAY_MAX_THICKNESS = 72
+local INTERIOR_TRAVEL = 56
 local WALL_STEP = 4
-local FUSE_DELAY = 0.12         -- 120 ms breaching crush-switch delay (clear punch-through -> BOOM inside)
+local FUSE_DELAY = 0.12
 
 local function isVehicleRoot(ent)
     if not IsValid(ent) then return false end
@@ -180,7 +174,6 @@ function ENT:Impact(tr)
     local owner = self.m_Owner
     local attacker = IsValid(owner) and owner or self
 
-    -- Direct vehicle hit -> always Quick / Instantaneous anti-armor detonation
     local veh = findVehicleRoot(hit)
     if not IsValid(veh) then
         for _, ent in ipairs(ents.FindInSphere(tr.HitPos, 48)) do
@@ -194,7 +187,6 @@ function ENT:Impact(tr)
         return
     end
 
-    -- Direct living target hit -> instantaneous detonation
     if IsValid(hit) and (hit:IsPlayer() or hit:IsNPC() or hit:IsNextBot()) then
         if base and base.Impact then base.Impact(self, tr) end
         return
@@ -210,7 +202,6 @@ function ENT:Impact(tr)
         local exitPos, exitNormal = findWallExit(tr.HitPos, dir, {self, owner}, maxThick)
 
         if exitPos then
-            -- Entry breach damage on destructible props/doors/glass
             if IsValid(hit) and not tr.HitWorld then
                 local entryInfo = DamageInfo()
                 entryInfo:SetAttacker(attacker)
@@ -222,7 +213,6 @@ function ENT:Impact(tr)
                 hit:TakeDamageInfo(entryInfo)
             end
 
-            -- Entry & exit breach thud, sparks, and scorch marks
             sound.Play(isSoft and "physics/wood/wood_crate_break3.wav" or "physics/concrete/concrete_impact_hard3.wav", tr.HitPos, 90, 95, 1)
             util.Decal("Scorch", tr.HitPos - dir * 4, tr.HitPos + dir * 12)
             util.Decal("Scorch", exitPos + dir * 4, exitPos - dir * 12)
@@ -239,7 +229,6 @@ function ENT:Impact(tr)
             fxOut:SetScale(2.0)
             util.Effect("ManhackSparks", fxOut, true, true)
 
-            -- Travel ~1.4 m inside the room/behind cover (or stop at interior wall/target)
             local innerTr = util.TraceLine({
                 start = exitPos,
                 endpos = exitPos + dir * INTERIOR_TRAVEL,
@@ -249,7 +238,6 @@ function ENT:Impact(tr)
             local detPos = innerTr.Hit and (innerTr.HitPos + innerTr.HitNormal * 4) or (exitPos + dir * INTERIOR_TRAVEL)
             local detNormal = innerTr.Hit and innerTr.HitNormal or vector_up
 
-            -- Pause flight during the 120 ms crush-switch delay, then detonate the full 83mm warhead INSIDE!
             self:SetNoDraw(true)
             self.m_Exploded = true
             local fakeTr = {
@@ -270,6 +258,5 @@ function ENT:Impact(tr)
         end
     end
 
-    -- Hard thick surface or Quick mode -> instantaneous outer-surface detonation
     if base and base.Impact then base.Impact(self, tr) end
 end

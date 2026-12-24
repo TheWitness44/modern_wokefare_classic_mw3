@@ -1,4 +1,3 @@
--- MW3's Hybrid Sight (viewmodel_magnifier / weapon_magnifier: EOTech + flip-to-side 2x magnifier).
 require("mwc_scopes")
 
 ATTACHMENT.Base = "att_sight_reticle"

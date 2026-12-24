@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's G18 (MW3) (iw5_g18_mp) animations (regular + native MW3 Akimbo).
 local FRAMES = {
     ["viewmodel_glock_ads_fire"] = 5,
     ["viewmodel_glock_akimbo_fire_l"] = 5,
@@ -98,7 +97,6 @@ SWEP.Animations = finish({
     Sprint_Out = clip("viewmodel_glock_sprint_out", TIMERS.sprint_out)
 })
 
--- Native MW3 Akimbo (right-hand main layer + left-hand gesture layer via mwc_iw4/akimbo.lua)
 SWEP.GhostsAnimationSets = {}
 SWEP.GhostsAnimationSets.iw4_akimbo = finish({
     Idle = {Sequences = {"viewmodel_glock_akimbo_idle_r"}, Fps = 30},

@@ -1,4 +1,3 @@
--- MW3's SMG Suppressor (viewmodel_silencer_02 / weapon_silencer_02).
 ATTACHMENT.Base = "att_muzzle"
 ATTACHMENT.Name = "Silencer (MW3 SMG)"
 ATTACHMENT.Description = "Suppresses muzzle flash and firing sound. Reduces effective range."

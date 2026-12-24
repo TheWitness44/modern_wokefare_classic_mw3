@@ -1,4 +1,3 @@
--- MW3's ACOG Scope (viewmodel_acog / weapon_acog).
 require("mwc_scopes")
 
 ATTACHMENT.Base = "att_sight"

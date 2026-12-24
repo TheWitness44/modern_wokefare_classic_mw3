@@ -1,17 +1,5 @@
 AddCSLuaFile()
 
--- MW3's clips for the MK14 EBR (viewmodel_m14ebr_* and, with the M320 fitted, viewmodel_m14_gl_*; 30 fps;
--- CoDTools/mwc_mw3_mk14_20261009). Each Length is iw5_mk14_mp's state timer where it has one (raise, drop, the quick
--- versions, the two reloads), so the clip can run past it, as in MW3; the clip's own length otherwise. Foley sits on
--- the clips' weap_mk14_*_plr / weap_m320_*_plr notetracks, the raise plays weap_raise_plr, and MagLength is
--- iReloadAddTime. Melee is the pack's quick knife; aiming is mg_base's (ads_motion.lua), so Ads_In and Ads_Out only
--- time it.
---
--- With the M320 fitted, MW3 plays the rifle's m14_gl clips, made for the launcher's weight on the handguard, and the
--- launcher's own mode (Underbarrel_*). That set is GhostsAnimationSets.m320, swapped in by
--- mwc_ghosts_attachments.ConfigureAnimations for att_iw5_m320 (family "m320"). The holds take whichever idle is in.
-
--- the last frame of each compiled sequence
 local FRAMES = {
     pullout = 34, pullout_fast = 28, pullout_first = 45, putaway = 25,
     fire = 23, fire_ads = 7, fire_last = 7, reload = 80, reload_empty = 105,
@@ -22,20 +10,15 @@ local FRAMES = {
     gl_togrenade = 22, gl_fromgrenade = 24, gl_grenadefire = 10, gl_grenadereload = 92, gl_grenadepullout = 24,
     gl_grenadeputaway = 25, gl_grenadesprint_in = 6, gl_grenadesprint_loop = 16, gl_grenadesprint_out = 9
 }
--- iRaiseTime, quickRaiseTime, iDropTime, quickDropTime, iReloadTime, iReloadEmptyTime (seconds)
 local TIMERS = {pullout = 1.13, pullout_fast = 0.75, putaway = 0.45, putaway_fast = 0.25, reload = 2.67,
     reload_empty = 3.5}
--- iReloadAddTime: the magazine counts in
 local MAG_TIME = 1.9
--- iAdsTransInTime / OutTime
 local ADS_TIME = 0.3
--- the launcher (gl_mp): its shot time (iFireTime) and its iReloadAddTime
 local GL_FIRE, GL_ADD = 0.3, 1.5
 
 local function secs(seq)
     return FRAMES[seq] / 30
 end
-
 
 local function nt(name)
     return function(self) self:DoSound(Sound(name)) end
@@ -49,7 +32,6 @@ local function clip(seq, length, events)
     return {Sequences = {seq}, Fps = 30, Length = length or secs(seq), Events = events}
 end
 
--- the shot; with a fire time shorter than the clip, the next shot cuts it off
 local function fire(seq)
     return clip(seq, nil, {{Time = 0, Callback = function(self)
         self:DoParticle("MuzzleFlash", "muzzle")
@@ -57,7 +39,6 @@ local function fire(seq)
     end}})
 end
 
--- marks are {frame, sound}
 local function reload(seq, length, marks, magTime)
     local events = {}
     for _, mark in ipairs(marks) do
@@ -77,14 +58,11 @@ local function thenPlay(anim, name)
     return anim
 end
 
--- weap_raise_plr and its layer
 local RAISE = {{Time = 0, Callback = snd("raise")}, {Time = 0, Callback = snd("raise_layer")}}
 
--- The rifle's clips in one set: each role's clip name and the empty reload's chamber frame
 local function rifle(seqs)
     return {
         Idle = still(seqs.idle, 1),
-        -- the customization menu reads Inspect's sequence directly, so it can't be a Base hold
         Inspect = still(seqs.idle, 1),
         Equip = clip(seqs.pullout_first, nil, seqs.pullout_first == "pullout_first" and {
             RAISE[1], RAISE[2], {Time = 16 / 30, Callback = snd("mk14.chamber")}
@@ -112,7 +90,6 @@ local BASE = {
     reload_empty_marks = {{0, "mk14.lift"}, {20, "mk14.clipout"}, {55, "mk14.clipin"}, {81, "mk14.chamber"}},
     sprint_in = "sprint_in", sprint_loop = "sprint_loop", sprint_out = "sprint_out"
 }
--- MW3 has no first raise or fire_last with the launcher fitted: the raise and the shot stand in
 local GL = {
     idle = "gl_idle", pullout = "gl_pullout", pullout_fast = "gl_pullout_quick", pullout_first = "gl_pullout",
     putaway = "gl_putaway", putaway_fast = "gl_putaway_quick", fire = "gl_fire", fire_ads = "gl_fire_ads",
@@ -136,7 +113,6 @@ for name, anim in pairs({
     Jog_Out = hold(1),
     Jump = hold(1),
     Land = hold(1),
-    -- the firemode switch (the battle rifle's two modes) has no clip: a hold the firemode task can time
     Firemode_Auto = hold(0.4),
     Firemode_Semi = hold(0.4),
     Hybrid_Scope_Up = clip("hybrid_scope_up", 1.4667, {{Time = 0 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_lift_plr")}, {Time = 20 / 30, Callback = nt("mwc_iw5.nt.weap_hybrid_flip_scope_on_plr")}}),
@@ -148,7 +124,6 @@ for name, anim in pairs({
 end
 
 local m320 = rifle(GL)
--- the switch to the launcher (weap_under_switch_grenade) and back (weap_m4m16_switch_back), its shot and reload
 m320.Underbarrel_On = thenPlay(clip("gl_togrenade", nil, {{Time = 0, Callback = snd("switch")}}),
     "Underbarrel_Idle")
 m320.Underbarrel_Off = thenPlay(clip("gl_fromgrenade", nil, {{Time = 0, Callback = snd("switch")}}), "Idle")
@@ -169,5 +144,4 @@ m320.Hamr_Switch_Off = clip("gl_hamr_reflex_switch_off", 1.3, {{Time = 0 / 30, C
 
 SWEP.GhostsAnimationSets = {m320 = m320}
 
--- the launcher's shot timing (att_iw5_m320)
 SWEP.GhostsUnderbarrelFireTime = {m320 = GL_FIRE}

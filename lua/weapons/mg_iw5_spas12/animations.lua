@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's SPAS-12 (MW3) (iw5_spas12_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_spas12_ads_fire"] = 12,
     ["viewmodel_spas12_ads_rechamber"] = 28,

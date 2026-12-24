@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's L118A (iw5_l96a1_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_l96_fire"] = 7,
     ["viewmodel_l96_idle"] = 1,

@@ -1,4 +1,3 @@
--- MW3 Stability proficiency (specialty_reducedsway): reduces ADS idle sway by 50%.
 require("mwc_breath")
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Stability"

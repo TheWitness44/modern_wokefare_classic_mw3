@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- Call of Duty: Modern Warfare 3's Striker (MW3) (iw5_striker_mp), built from authentic Saluki MW3 exports & IW5 zone stats.
 include("animations.lua")
 include("ads_motion.lua")
 include("customization.lua")
@@ -201,7 +200,6 @@ mwc_ghosts_attachments.ConfigureWeapon(SWEP, "iw5", "shotgun", {
         att_iw4_silencer = {Bonemerge = true},
     }
 })
-
 
 local HYBRID_FLIP_ANG = Angle(0, 0, 113.246)
 

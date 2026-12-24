@@ -1,4 +1,3 @@
--- MW3's LMG Suppressor (viewmodel_silencer_03 / weapon_silencer_03).
 ATTACHMENT.Base = "att_muzzle"
 ATTACHMENT.Name = "Silencer (MW3 LMG)"
 ATTACHMENT.Description = "Suppresses muzzle flash and firing sound. Reduces effective range."

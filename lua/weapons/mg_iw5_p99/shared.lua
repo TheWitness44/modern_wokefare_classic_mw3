@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- Call of Duty: Modern Warfare 3's P99 (iw5_p99_mp), built from authentic Saluki MW3 exports & IW5 zone stats.
 include("animations.lua")
 include("ads_motion.lua")
 include("customization.lua")
@@ -198,7 +197,6 @@ function SWEP:GetIdleAnimation()
     return "Idle"
 end
 
--- Akimbo hooks (mwc_iw4/akimbo.lua)
 function SWEP:CanAim()
     if self:IsAkimbo() then return false end
     return BaseClass().CanAim(self)
@@ -242,7 +240,6 @@ function SWEP:BuildViewModelBonePositions(vm, numbones)
     if self.BuildAkimboBonePositions then self:BuildAkimboBonePositions(vm, numbones) end
     local lock = self.SlideLock
     if lock then
-        ---@diagnostic disable-next-line: undefined-global
         mwc_slidelock.Hold(vm, lock, lock.Bone, self:Clip1(), vm:GetSequenceName(vm:GetSequence()), vm:GetCycle())
     end
 end

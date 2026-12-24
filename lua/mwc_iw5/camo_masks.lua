@@ -1,9 +1,5 @@
 AddCSLuaFile()
 
--- Generated MW3 camo coverage map: per-material camo mode ("cmask" = native MW3 alpha-masked DXT5 base
--- texture for $detailblendmode 4; "full" = full-body $detailblendmode 2 for secondaries/launchers/shield
--- without a native camo mask). Merges directly into MWC_IW4_CAMO_COVERAGE so both MW3 and MW2 camos
--- work identically on every MW3 weapon.
 MWC_IW5_CAMO_COVERAGE = {
     ["models/mwc/iw5_44magnum/44_magnum_iw5"] = {"full", "models/mwc/iw5_44magnum/44_magnum_iw5_col"},
     ["models/mwc/iw5_aa12/aa12_iw5"] = {"cmask", "models/mwc/iw5_aa12/aa12_iw5_col_cmask"},

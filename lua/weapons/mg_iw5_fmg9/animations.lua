@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's FMG9 (iw5_fmg9_mp) animations (regular + native MW3 Akimbo).
 local FRAMES = {
     ["viewmodel_fmg_hybrid_scope_up"] = 44,
     ["viewmodel_fmg_hybrid_scope_down"] = 33,
@@ -110,7 +109,6 @@ SWEP.Animations = finish({
     Hamr_Switch_Off = clip("viewmodel_fmg_hamr_reflex_switch_off", 1.3, {{0, snd("mwc_iw5.nt.weap_hybrid_scope_lift_plr")}, {12, snd("mwc_iw5.nt.weap_hybrid_scope_off_plr")}})
 })
 
--- Native MW3 Akimbo (right-hand main layer + left-hand gesture layer via mwc_iw4/akimbo.lua)
 SWEP.GhostsAnimationSets = {}
 SWEP.GhostsAnimationSets.iw4_akimbo = finish({
     Idle = {Sequences = {"viewmodel_fmg_idle_akimbo_r"}, Fps = 30},

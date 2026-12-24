@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- Call of Duty: Modern Warfare 3's USAS-12 (iw5_usas12_mp), built from authentic Saluki MW3 exports & IW5 zone stats.
 include("animations.lua")
 include("ads_motion.lua")
 include("customization.lua")

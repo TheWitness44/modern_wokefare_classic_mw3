@@ -1,4 +1,3 @@
--- MW3's Extended Mags (+50% magazine capacity).
 ATTACHMENT.Base = "att_magazine"
 ATTACHMENT.Name = "Extended Mags (MW3)"
 ATTACHMENT.Description = "Increases magazine capacity by 50%."

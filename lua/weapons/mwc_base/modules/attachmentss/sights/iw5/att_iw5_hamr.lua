@@ -1,4 +1,3 @@
--- MW3's HAMR Scope (viewmodel_hamr_hybrid / weapon_hamr_hybrid: 2x HAMR optic + top DeltaPoint reflex).
 require("mwc_scopes")
 
 ATTACHMENT.Base = "att_sight_reticle"
@@ -9,7 +8,6 @@ ATTACHMENT.WorldModel = Model("models/weapons/mwc/w_iw5_hamr.mdl")
 ATTACHMENT.Icon = Material("mwc/icons/mw3_shared/weapon_attachment_hamr.png")
 ATTACHMENT.AimPos = Vector(0, 0, 0)
 ATTACHMENT.AimAng = Angle(0, 0, 0)
----@diagnostic disable-next-line: undefined-global
 ATTACHMENT.HybridOffset = {
     Pos = Vector(0, -1.5, -1.20),
     Angles = Angle(0, 0, 0)
@@ -58,8 +56,6 @@ local function applyHamrDial(ent)
     if not sight or sight.ClassName ~= "att_iw5_hamr" then return end
 
     local seqName = string.lower(ent:GetSequenceName(ent:GetSequence()) or "")
-    -- task_aimmode plays OffAnimation (Hamr_Switch_On: 0 -> +90) when entering Reflex (AimMode == 1),
-    -- and OnAnimation (Hamr_Switch_Off: 0 -> -90) when returning to 2x HAMR (AimMode == 0).
     if string.find(seqName, "switch_on", 1, true) ~= nil then return end
     local isSwitchOff = string.find(seqName, "switch_off", 1, true) ~= nil
     if not isSwitchOff and wep:GetAimMode() ~= 1 then return end
@@ -111,7 +107,6 @@ function ATTACHMENT:Render(weapon)
             self.m_Model:ManipulateBoneAngles(dialBone, Angle(90 * weapon:GetAimModeDelta(), 0, 0))
         end
     end
-    ---@diagnostic disable-next-line: undefined-field
     local isReflex = weapon:GetAimModeDelta() > 0.3
     local ret = isReflex and self.ReticleHybrid or self.Reticle
     local vm = weapon:GetViewModel()

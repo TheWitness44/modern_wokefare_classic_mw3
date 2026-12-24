@@ -1,5 +1,3 @@
--- MW3's Masterkey underbarrel shotgun (viewmodel_shotgun / weapon_shotgun).
--- Uses MW2/MW3 segmented shell reload (Start -> Loop -> End) with trigger interrupt.
 ATTACHMENT.Base = "att_underbarrel_gl"
 ATTACHMENT.Name = "Shotgun (MW3)"
 ATTACHMENT.Description = "An underbarrel pump shotgun. The underbarrel key switches to it."

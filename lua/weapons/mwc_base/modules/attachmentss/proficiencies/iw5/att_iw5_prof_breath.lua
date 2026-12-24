@@ -1,4 +1,3 @@
--- MW3 Breath proficiency (specialty_holdbreathwhileads): enables holding breath while ADS on Assault Rifles.
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Breath"
 ATTACHMENT.Description = "Hold breath to steady aim while aiming down sights."

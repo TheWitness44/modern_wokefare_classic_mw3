@@ -1,4 +1,3 @@
--- MW3's Heartbeat Sensor (viewmodel_heartbeat_iw5 / weapon_heartbeat_iw5).
 require("mwc_heartbeat")
 
 ATTACHMENT.Base = "att_accessory"

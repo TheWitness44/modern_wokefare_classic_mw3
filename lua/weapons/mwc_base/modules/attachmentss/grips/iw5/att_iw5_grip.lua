@@ -1,4 +1,3 @@
--- MW3's LMG Foregrip (viewmodel_remington_foregrip / weapon_remington_foregrip).
 ATTACHMENT.Base = "att_grip"
 ATTACHMENT.Name = "Grip (MW3)"
 ATTACHMENT.Description = "Vertical foregrip that reduces recoil by 25%, at the cost of +50ms ADS time."
@@ -35,7 +34,6 @@ function ATTACHMENT:Stats(weapon)
             end
         end
     end
-    -- +50ms slower ADS (applied to both base Animations and GhostsAnimationSets.grip since ConfigureAnimations runs after Stats)
     addAdsDelay(weapon.Animations, 0.05)
     if weapon.GhostsAnimationSets and weapon.GhostsAnimationSets.grip then
         weapon.GhostsAnimationSets = table.Copy(weapon.GhostsAnimationSets)

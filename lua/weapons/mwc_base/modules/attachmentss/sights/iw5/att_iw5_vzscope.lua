@@ -1,5 +1,3 @@
--- MW3 Variable Zoom (weapon_attachment_zoom_scope): adds 3-stage switchable zoom (25 / 15 / 8 FOV)
--- to any sniper scope with GhostsVariableZoomFOVs.
 ATTACHMENT.Base = "att_base"
 ATTACHMENT.Category = "Scope Mod"
 ATTACHMENT.Name = "Variable Zoom"

@@ -1,4 +1,3 @@
--- MW3's Silencer (viewmodel_silencer_01 / weapon_silencer_01).
 ATTACHMENT.Base = "att_suppressor"
 ATTACHMENT.Name = "Silencer (MW3)"
 ATTACHMENT.Description = "Suppresses muzzle flash and firing sound."

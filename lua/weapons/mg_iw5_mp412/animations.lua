@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's MP412 (iw5_mp412_mp) animations (regular + native MW3 Akimbo).
 local FRAMES = {
     ["tactical_fire"] = 13,
     ["tactical_fire_ads"] = 13,
@@ -103,7 +102,6 @@ SWEP.Animations = finish({
     Sprint_Out = clip("viewmodel_mp412_sprint_out", TIMERS.sprint_out)
 })
 
--- Native MW3 Akimbo (mwc_iw4/akimbo.lua)
 SWEP.GhostsAnimationSets = {}
 
 SWEP.GhostsAnimationSets.iw4_tactical = finish({

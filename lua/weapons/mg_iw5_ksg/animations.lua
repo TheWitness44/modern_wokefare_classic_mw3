@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's KSG 12 (iw5_ksg_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_ksg_ads_fire"] = 10,
     ["viewmodel_ksg_ads_rechamber"] = 24,

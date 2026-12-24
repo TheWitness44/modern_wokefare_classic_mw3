@@ -1,4 +1,3 @@
--- MW3 Kick proficiency (specialty_marksman): reduces recoil by 20%.
 require("mwc_recoil")
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Kick"

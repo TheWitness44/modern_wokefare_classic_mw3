@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's Skorpion (iw5_skorpion_mp) animations (regular + native MW3 Akimbo).
 local FRAMES = {
     ["viewmodel_skorpion_ads_fire"] = 6,
     ["viewmodel_skorpion_akimbo_l_fire"] = 6,
@@ -97,7 +96,6 @@ SWEP.Animations = finish({
     Sprint_Out = clip("viewmodel_skorpion_sprint_out", TIMERS.sprint_out)
 })
 
--- Native MW3 Akimbo (right-hand main layer + left-hand gesture layer via mwc_iw4/akimbo.lua)
 SWEP.GhostsAnimationSets = {}
 SWEP.GhostsAnimationSets.iw4_akimbo = finish({
     Idle = {Sequences = {"viewmodel_skorpion_akimbo_r_idle"}, Fps = 30},

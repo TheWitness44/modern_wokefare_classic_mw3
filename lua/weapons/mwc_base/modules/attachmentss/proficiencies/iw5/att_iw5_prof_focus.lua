@@ -1,4 +1,3 @@
--- MW3 Focus proficiency (specialty_sharp_focus): reduces flinch when shot by 50% (setViewKickScale 0.50).
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Focus"
 ATTACHMENT.Description = "Reduced flinch when hit."

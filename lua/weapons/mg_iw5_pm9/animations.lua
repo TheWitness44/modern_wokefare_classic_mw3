@@ -1,7 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 (IW5) animations for PM-9 (MW3) (14 compiled sequences).
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end
@@ -69,7 +67,6 @@ for _, k in ipairs({"Draw", "Equip", "Draw_Quick", "Fire", "Fire_Ads", "Fire_Las
     if SWEP.Animations[k] then SWEP.Animations[k].NextSequence = "Idle" end
 end
 
--- === Akimbo Animation Set ===
 local function akClip(seq, frames, length, events)
     local natural = frames / 30
     return {Sequences = {seq}, Fps = 30 * natural / (length or natural), Length = natural, Events = events}

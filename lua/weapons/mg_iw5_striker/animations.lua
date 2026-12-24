@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's Striker (MW3) (iw5_striker_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_striker_fire"] = 15,
     ["viewmodel_striker_fire_ads"] = 10,

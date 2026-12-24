@@ -51,7 +51,6 @@ SWEP.Projectile = {
     ArmTime = 5 / 210
 }
 
--- Hide 3D viewmodel when zoomed so MW3's 2D digital rangefinder scope overlay renders cleanly
 SWEP.IW4AdsOverlay = true
 
 SWEP.ParticleEffects = {
@@ -173,11 +172,10 @@ SWEP.IWSway = {
 SWEP.ClassicSprintLoop = true
 SWEP.DisableTacStance = true
 
--- === MW3 Campaign XM25 Airburst Laser Rangefinder ===
 local UNITS_PER_METER = 1 / 0.0254
 local MIN_LASE_UNITS = 5 * UNITS_PER_METER
 local MAX_LASE_UNITS = 700 * UNITS_PER_METER
-local AIRBURST_OFFSET_UNITS = 3 * UNITS_PER_METER -- realistic XM25 +3m past lased cover
+local AIRBURST_OFFSET_UNITS = 3 * UNITS_PER_METER
 
 local prevSetupDT = SWEP.SetupDataTables
 function SWEP:SetupDataTables()
@@ -231,15 +229,12 @@ function SWEP:Think()
 
     if SERVER then
         if aimed and not wasAimed then
-            -- Auto-lase cover on ADS entry (MW3 SP behavior)
             self:XM25LaseTarget(ply)
         elseif not aimed and wasAimed then
-            -- Clear lock when leaving ADS so hipfire is always direct impact
             self:SetXM25AirburstDist(0)
         elseif aimed then
             local useDown = ply:KeyDown(IN_USE)
             if useDown and not self.m_XM25UseDown then
-                -- Press E while ADS to re-lase new cover/range (or aim at sky to clear)
                 self:XM25LaseTarget(ply)
             end
             self.m_XM25UseDown = useDown
@@ -259,7 +254,6 @@ SWEP.WepSelectIcon = surface.GetTextureID("mwc/icons/mw3_xm25/weapon")
 SWEP.IW4Icon = {Material("mwc/icons/mw3_xm25/weapon"), 66, 18, 445, 238}
 killicon.Add("mg_iw5_xm25", "mwc/icons/mw3_xm25/kill", Color(255, 80, 0, 255))
 
--- === MW3 XM25 2D Digital Optical Scope Overlay ===
 local XM25_MAT = {
     reticle = Material("mwc/scopes/xm25/reticle"),
     frame   = Material("mwc/scopes/xm25/frame"),
@@ -288,11 +282,9 @@ function SWEP:DrawXM25Overlay()
     local sw, sh = ScrW(), ScrH()
     local s = sh / 720
 
-    -- Subtle warm electronic optic tint across the full widescreen display
     surface.SetDrawColor(18, 10, 4, 28)
     surface.DrawRect(0, 0, sw, sh)
 
-    -- Authentic MW3 SP XM25 full-screen widescreen ADS overlay (mw3_xm25_ui_a1_target_copy)
     surface.SetMaterial(XM25_MAT.reticle)
     surface.SetDrawColor(255, 255, 255, 235)
     surface.DrawTexturedRect(0, 0, sw, sh)
@@ -303,7 +295,6 @@ function SWEP:DrawXM25Overlay()
     local airUnits = self.GetXM25AirburstDist and self:GetXM25AirburstDist() or 0
     local airMeters = airUnits * 0.0254
 
-    -- Top-left inside optic corner bracket: 25MM label + mode
     local lx = sw * 0.145
     local ty = sh * 0.145
     surface.SetMaterial(XM25_MAT.mm25)
@@ -313,7 +304,6 @@ function SWEP:DrawXM25Overlay()
     local modeTxt = self:IsXM25ImpactOnly() and "IMPACT" or (airMeters > 0 and "AIRBURST +3M" or "NO LOCK")
     draw.SimpleText(modeTxt, "DermaDefaultBold", lx, ty + 24 * s, airMeters > 0 and AMBER or DIM, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
 
-    -- Bottom-left inside optic corner bracket: TARG (live laser rangefinder in meters)
     local by = sh * 0.785
     surface.SetMaterial(XM25_MAT.targ)
     surface.SetDrawColor(ORANGE)
@@ -321,7 +311,6 @@ function SWEP:DrawXM25Overlay()
     drawDigitStrip(liveMeters, lx + 84 * s, by - 2 * s, 18 * s, 23 * s, liveMeters > 0 and AMBER or DIM)
     draw.SimpleText("M", "DermaDefaultBold", lx + 142 * s, by + 4 * s, ORANGE, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
 
-    -- Bottom-left row 2: DIST (programmed airburst detonation range in meters)
     local by2 = by + 30 * s
     surface.SetMaterial(XM25_MAT.dist)
     surface.SetDrawColor(airMeters > 0 and AMBER or DIM)
@@ -329,7 +318,6 @@ function SWEP:DrawXM25Overlay()
     drawDigitStrip(airMeters, lx + 84 * s, by2 - 2 * s, 18 * s, 23 * s, airMeters > 0 and AMBER or DIM)
     draw.SimpleText("M", "DermaDefaultBold", lx + 142 * s, by2 + 4 * s, airMeters > 0 and AMBER or DIM, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
 
-    -- Subtle control hint at bottom center
     draw.SimpleText("[E] LASE COVER (+3M)   [B] AIRBURST / IMPACT", "DermaDefault", sw * 0.5, sh * 0.935, DIM, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
 end
 
@@ -340,7 +328,6 @@ hook.Add("HUDPaint", "MWC_IW5_XM25_Overlay", function()
     if not IsValid(wpn) or wpn:GetClass() ~= "mg_iw5_xm25" then return end
     if wpn:GetZoomDelta() > 0.01 and wpn.DrawXM25Overlay then
         wpn:DrawXM25Overlay()
-        -- Keep the built-in flashlight tracking view aim while the 2D scope overlay hides the viewmodel.
         local flashAtt = wpn.GetFlashlightAttachment and wpn:GetFlashlightAttachment()
         if flashAtt then
             local empActive = CurTime() < ply:GetNWFloat("MW19_EMPEffect", CurTime())

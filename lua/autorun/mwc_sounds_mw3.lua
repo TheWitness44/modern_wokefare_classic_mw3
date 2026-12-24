@@ -1,17 +1,11 @@
 AddCSLuaFile()
 
--- Sound aliases for the Modern Warfare 3 pack's weapons, attachments and killstreaks (split out of the Classic CoD
--- base's mwc_sounds.lua).
--- Volumes, levels and pitch ranges are the source games' own (Saluki sound-bank exports). Animation foley uses
--- CHAN_STATIC: consecutive sounds have to overlap, and a single-slot channel cuts the previous one off.
-
 local FIRE = CHAN_USER_BASE + 10
 
 local function add(name, channel, volume, level, pitch, path)
     sound.Add({name = name, channel = channel, volume = volume, level = level, pitch = pitch, sound = path})
 end
 
--- path_0.wav .. path_<count - 1>.wav (or another extension)
 local function variants(path, count, extension)
     local files = {}
     for i = 0, count - 1 do
@@ -26,9 +20,6 @@ local function foley(prefix, folder, volume, level, names)
     end
 end
 
--- MK14 and M320 (MW3): weap_m14sniper_fire_plr; weap_m320_fire_plr with its secondary weap_mech_layer_l_plr mixed in
--- (one file per layer variant); the weap_mk14_*_plr and weap_m320_*_plr foley; weap_raise_plr and its layer; the
--- launcher switch (weap_under_switch_grenade and weap_m4m16_switch_back share the file), at MW3's mid volumes
 add("mwc_iw5.mk14.fire", CHAN_WEAPON, 0.925, 140, {80, 90}, "mwc/iw5/m14/fire.wav")
 foley("mwc_iw5.mk14.", "mwc/iw5/m14/", 0.575, 75, {"lift", "clipout", "clipin", "chamber"})
 add("mwc_iw5.m320.fire", CHAN_WEAPON, 0.775, 140, {95, 105}, variants("mwc/iw5/m320/fire", 4))
@@ -37,7 +28,6 @@ add("mwc_iw5.raise", CHAN_STATIC, 0.475, 75, {90, 120}, "mwc/iw5/common/raise.wa
 add("mwc_iw5.raise_layer", CHAN_STATIC, 0.275, 75, 90, variants("mwc/iw5/common/raise_layer", 3))
 add("mwc_iw5.switch", CHAN_STATIC, 0.175, 75, 90, "mwc/iw5/common/switch.wav")
 
--- MW3 Assault Rifles + Underbarrels fire sounds (44.1 kHz WAV, exact IW5 soundbank vol/pitch)
 add("mwc_iw5.m4a1.fire", CHAN_WEAPON, 0.855, 140, {95, 105}, "mwc/iw5/m4a1/fire.wav")
 add("mwc_iw5.m16a4.fire", CHAN_WEAPON, 0.855, 140, {95, 105}, "mwc/iw5/m16a4/fire.wav")
 add("mwc_iw5.scarl.fire", CHAN_WEAPON, 0.945, 140, {90, 100}, "mwc/iw5/scarl/fire.wav")
@@ -52,7 +42,6 @@ add("mwc_iw5.m203.fire", CHAN_WEAPON, 0.685, 140, {95, 105}, "mwc/iw5/m203/fire.
 add("mwc_iw5.gp25.fire", CHAN_WEAPON, 0.72, 140, {105, 115}, "mwc/iw5/gp25/fire.wav")
 add("mwc_iw5.shotgun.fire", CHAN_WEAPON, 0.91, 140, {95, 105}, "mwc/iw5/shotgun/fire.wav")
 
--- MW3 Assault Rifles + Underbarrels + Hybrid exact notetrack foley (CHAN_STATIC, 44.1 kHz WAV)
 add("mwc_iw5.nt.weap_acr_clipin_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_acr_clipin_plr.wav")
 add("mwc_iw5.nt.weap_acr_clipout_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_acr_clipout_plr.wav")
 add("mwc_iw5.nt.weap_acr_first_chamber_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_acr_first_chamber_plr.wav")
@@ -118,7 +107,6 @@ add("mwc_iw5.nt.weap_under_switch_grenade_back", CHAN_STATIC, 0.175, 75, 90, "mw
 add("mwc_iw5.nt.weap_under_switch_shotgun", CHAN_STATIC, 0.175, 75, 90, "mwc/iw5/foley/weap_under_switch_shotgun.wav")
 add("mwc_iw5.nt.weap_under_switch_shotgun_back", CHAN_STATIC, 0.175, 75, 90, "mwc/iw5/foley/weap_under_switch_shotgun_back.wav")
 
--- === MW3 SMGs ===
 add("mwc_iw5.mp5.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/mp5/fire.wav")
 add("mwc_iw5.ump45.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/ump45/fire.wav")
 add("mwc_iw5.pp90m1.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/pp90m1/fire.wav")
@@ -161,7 +149,6 @@ add("mwc_iw5.nt.weap_ump45_clipin_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/fole
 add("mwc_iw5.nt.weap_ump45_clipout_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/foley/weap_ump45_clipout_plr.wav")
 add("mwc_iw5.nt.weap_ump45_lift_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/foley/weap_ump45_lift_plr.wav")
 
--- === MW3 LMGs ===
 add("mwc_iw5.l86.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/l86/fire.wav")
 add("mwc_iw5.mg36.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/mg36/fire.wav")
 add("mwc_iw5.pecheneg.fire", CHAN_WEAPON, 0.6, 140, 100, "mwc/iw5/pecheneg/fire.wav")
@@ -199,7 +186,6 @@ add("mwc_iw5.nt.weap_sa80_clipout_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/fole
 add("mwc_iw5.nt.weap_sa80_hit_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/foley/weap_sa80_hit_plr.wav")
 add("mwc_iw5.nt.weap_sa80_lift_plr", CHAN_STATIC, 0.6, 75, 100, "mwc/iw5/foley/weap_sa80_lift_plr.wav")
 
--- === MW3 Snipers ===
 add("mwc_iw5.barrett.fire", CHAN_WEAPON, 1.0, 140, {97, 103}, "mwc/iw5/barrett/fire.wav")
 add("mwc_iw5.l118a.fire", CHAN_WEAPON, 1.0, 140, {97, 103}, "mwc/iw5/l118a/fire.wav")
 add("mwc_iw5.dragunov.fire", CHAN_WEAPON, 1.0, 140, {97, 103}, "mwc/iw5/dragunov/fire.wav")
@@ -235,7 +221,6 @@ add("mwc_iw5.nt.weap_msr_clipin_plr", CHAN_STATIC, 0.75, 75, {98, 102}, "mwc/iw5
 add("mwc_iw5.nt.weap_msr_chamber_open_plr", CHAN_STATIC, 0.75, 75, {98, 102}, "mwc/iw5/foley/weap_msr_chamber_open_plr.wav")
 add("mwc_iw5.nt.weap_msr_chamber_close_plr", CHAN_STATIC, 0.75, 75, {98, 102}, "mwc/iw5/foley/weap_msr_chamber_close_plr.wav")
 
--- === MW3 Shotguns ===
 add("mwc_iw5.usas12.fire", CHAN_WEAPON, 0.86, 140, {90, 100}, "mwc/iw5/usas12/fire.wav")
 add("mwc_iw5.ksg.fire", CHAN_WEAPON, 0.93, 140, {95, 105}, "mwc/iw5/ksg/fire.wav")
 add("mwc_iw5.spas12.fire", CHAN_WEAPON, 0.84, 140, {90, 100}, "mwc/iw5/spas12/fire.wav")
@@ -269,7 +254,6 @@ add("mwc_iw5.nt.weap_usas12_clipin_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/f
 add("mwc_iw5.nt.weap_usas12_clipout_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_usas12_clipout_plr.wav")
 add("mwc_iw5.nt.weap_usas12_lift_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_usas12_lift_plr.wav")
 
--- === MW3 Machine Pistols ===
 add("mwc_iw5.fmg9.fire", CHAN_WEAPON, 0.855, 140, {95, 105}, "mwc/iw5/fmg9/fire.wav")
 add("mwc_iw5.mp9.fire", CHAN_WEAPON, 0.86, 140, {95, 105}, "mwc/iw5/mp9/fire.wav")
 add("mwc_iw5.skorpion.fire", CHAN_WEAPON, 0.855, 140, {125, 135}, "mwc/iw5/skorpion/fire.wav")
@@ -299,7 +283,6 @@ add("mwc_iw5.nt.weap_skorpion_clipin_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5
 add("mwc_iw5.nt.weap_skorpion_clipout_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_skorpion_clipout_plr.wav")
 add("mwc_iw5.nt.weap_skorpion_lift_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_skorpion_lift_plr.wav")
 
--- === MW3 Handguns ===
 add("mwc_iw5.usp45.fire", CHAN_WEAPON, 0.685, 140, {95, 105}, "mwc/iw5/usp45/fire.wav")
 add("mwc_iw5.p99.fire", CHAN_WEAPON, 0.645, 140, {105, 115}, "mwc/iw5/p99/fire.wav")
 add("mwc_iw5.mp412.fire", CHAN_WEAPON, 0.755, 140, {95, 105}, "mwc/iw5/mp412/fire.wav")
@@ -334,7 +317,6 @@ add("mwc_iw5.nt.weap_usp45_clipin_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/fo
 add("mwc_iw5.nt.weap_usp45_clipout_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_usp45_clipout_plr.wav")
 add("mwc_iw5.nt.weap_usp45_lift_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_usp45_lift_plr.wav")
 
--- === MW3 Launchers ===
 add("mwc_iw5.smaw.fire", CHAN_WEAPON, 0.9, 140, 100, "mwc/iw5/smaw/fire.wav")
 add("mwc_iw5.javelin.fire", CHAN_WEAPON, 0.8, 140, 100, "mwc/iw5/javelin/fire.wav")
 add("mwc_iw5.stinger.fire", CHAN_WEAPON, 0.8, 140, 100, "mwc/iw5/stinger/fire.wav")
@@ -362,13 +344,11 @@ add("mwc_iw5.nt.weap_xm25_hit_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/
 add("mwc_iw5.nt.weap_xm25_lift_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/foley/weap_xm25_lift_plr.wav")
 add("mwc_iw5.xm25.explo", CHAN_STATIC, 1.0, 140, {95, 105}, "mwc/iw5/xm25/airburst_explo.wav")
 
--- === MW3 Riot Shield ===
 add("mwc_iw5.riotshield.swing_plr", CHAN_WEAPON, 0.75, 75, {95, 105}, {"mwc_iw5/riotshield/swing1.wav", "mwc_iw5/riotshield/swing2.wav"})
 add("mwc_iw5.riotshield.swing", CHAN_WEAPON, 0.75, 75, {95, 105}, {"mwc_iw5/riotshield/swing1.wav", "mwc_iw5/riotshield/swing2.wav"})
 add("mwc_iw5.riotshield.impact_plr", CHAN_STATIC, 0.98, 85, {110, 120}, {"mwc_iw5/riotshield/impact01.wav", "mwc_iw5/riotshield/impact02.wav", "mwc_iw5/riotshield/impact03.wav", "mwc_iw5/riotshield/impact04.wav"})
 add("mwc_iw5.riotshield.other_plr", CHAN_STATIC, 0.9, 85, {95, 105}, {"mwc_iw5/riotshield/other01.wav", "mwc_iw5/riotshield/other02.wav", "mwc_iw5/riotshield/other03.wav", "mwc_iw5/riotshield/other04.wav", "mwc_iw5/riotshield/other05.wav"})
 
--- === MW3 Campaign AKS-74u ===
 add("mwc_iw5.ak74u.fire", CHAN_WEAPON, 0.885, 140, {95, 105}, variants("mwc/iw5/ak74u/fire", 8))
 add("mwc_iw5.nt.weap_ak74u_lift_plr", CHAN_STATIC, 0.55, 75, 100, "mwc/iw5/ak74u/lift.wav")
 add("mwc_iw5.nt.weap_ak74u_clipout_plr", CHAN_STATIC, 0.575, 75, 100, "mwc/iw5/ak74u/clipout.wav")

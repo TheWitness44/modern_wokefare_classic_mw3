@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's MP9 (iw5_mp9_mp) animations (regular + native MW3 Akimbo).
 local FRAMES = {
     ["viewmodel_tmp_hybrid_scope_up"] = 44,
     ["viewmodel_tmp_hybrid_scope_down"] = 33,
@@ -106,7 +105,6 @@ SWEP.Animations = finish({
     Hamr_Switch_Off = clip("viewmodel_tmp_hamr_reflex_switch_off", 1.3, {{0, snd("mwc_iw5.nt.weap_hybrid_scope_lift_plr")}, {12, snd("mwc_iw5.nt.weap_hybrid_scope_off_plr")}})
 })
 
--- Native MW3 Akimbo (right-hand main layer + left-hand gesture layer via mwc_iw4/akimbo.lua)
 SWEP.GhostsAnimationSets = {}
 SWEP.GhostsAnimationSets.iw4_akimbo = finish({
     Idle = {Sequences = {"viewmodel_tmp_akimbo_r_idle"}, Fps = 30},
@@ -118,8 +116,6 @@ SWEP.GhostsAnimationSets.iw4_akimbo = finish({
     Holster_Quick = clip("viewmodel_tmp_akimbo_r_putaway", TIMERS.putaway_quick),
     Fire = clip("viewmodel_tmp_akimbo_r_fire", nil, {{0, muzzleFlash}, {0, eject}}),
     Fire_Ads = clip("viewmodel_tmp_akimbo_r_fire", nil, {{0, muzzleFlash}, {0, eject}}),
-    -- Note: IW5's raw right-hand MP9 akimbo xanims have reversed names (_r_reload is 100f empty with chamber,
-    -- _r_reload_empty is 78f tactical non-empty). Map them to the actual animations they contain.
     Reload = reload("viewmodel_tmp_akimbo_r_reload_empty", 2.600, 1.872, {{0, snd("mwc_iw5.nt.weap_mp9_lift_plr")}, {13, snd("mwc_iw5.nt.weap_mp9_clipout_plr")}, {40, snd("mwc_iw5.nt.weap_mp9_clipin_plr")}, {55, snd("mwc_iw5.nt.weap_mp9_lift_plr")}}),
     Reload_Empty = reload("viewmodel_tmp_akimbo_r_reload", 3.333, 1.872, {{0, snd("mwc_iw5.nt.weap_mp9_lift_plr")}, {7, snd("mwc_iw5.nt.weap_mp9_clipout_plr")}, {40, snd("mwc_iw5.nt.weap_mp9_clipin_plr")}, {65, snd("mwc_iw5.nt.weap_mp9_chamber_plr")}, {79, snd("mwc_iw5.nt.weap_mp9_lift_plr")}, {100, snd("mwc_iw5.nt.weap_mp9_lift_plr")}}),
     Sprint_In = clip("viewmodel_tmp_akimbo_r_sprint_in", TIMERS.sprint_in),

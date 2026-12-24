@@ -1,8 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 (IW5) animations for M4A1 (MW3) (73 compiled sequences).
--- Every sound event sits on the exact frame from the Saluki .cast notetracks; timers come from IW5's WeaponDef.
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end

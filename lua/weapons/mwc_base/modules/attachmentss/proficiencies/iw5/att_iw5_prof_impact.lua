@@ -1,4 +1,3 @@
--- MW3 Impact proficiency (specialty_bulletpenetration): doubles bullet penetration depth.
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Impact"
 ATTACHMENT.Description = "Greater bullet penetration through walls."

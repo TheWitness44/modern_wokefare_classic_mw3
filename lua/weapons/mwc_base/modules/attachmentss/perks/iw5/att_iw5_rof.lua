@@ -1,4 +1,3 @@
--- MW3's Rapid Fire attachment (1.25x fire rate, wider hip spread).
 ATTACHMENT.Base = "att_perk"
 ATTACHMENT.Name = "Rapid Fire (MW3)"
 ATTACHMENT.Description = "Increases rate of fire by 25%, at the cost of wider hip-fire spread."

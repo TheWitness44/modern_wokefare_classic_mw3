@@ -1,4 +1,3 @@
--- MW3's M203 underbarrel 40mm grenade launcher (viewmodel_m203 / weapon_m203).
 ATTACHMENT.Base = "att_underbarrel_gl"
 ATTACHMENT.Name = "M203 (MW3)"
 ATTACHMENT.Description = "An underbarrel 40mm grenade launcher. The underbarrel key switches to it."

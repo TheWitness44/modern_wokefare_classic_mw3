@@ -1,5 +1,3 @@
--- MP7's folding HK iron sights flipped up (sight bodygroup 2 on c_iw5_mp7.mdl).
----@diagnostic disable: undefined-global
 ATTACHMENT.Base = "att_sight"
 ATTACHMENT.Name = "Unflipped Irons"
 ATTACHMENT.Description = "Flips up the MP7's folding aperture iron sights."

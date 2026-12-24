@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's RSASS (iw5_rsass_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_rsass_breach"] = 89,
     ["viewmodel_rsass_fire"] = 7,

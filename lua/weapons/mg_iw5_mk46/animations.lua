@@ -1,7 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 (IW5) animations for MK46 (MW3) (19 compiled sequences).
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end

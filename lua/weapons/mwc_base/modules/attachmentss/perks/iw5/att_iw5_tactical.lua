@@ -1,6 +1,3 @@
--- MW3 Tactical Knife attachment: a bolo knife in the left hand under the pistol, with the
--- gun's own tactical animation set (GhostsAnimationSets.iw4_tactical), ADS motion, knife bodygroup,
--- and fast melee (SWEP.QuickKnifeOwn).
 ATTACHMENT.Base = "att_iw4_none_akimbo"
 ATTACHMENT.Name = "Tactical Knife"
 ATTACHMENT.Description = "Faster melee attack"

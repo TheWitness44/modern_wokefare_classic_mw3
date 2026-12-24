@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's Barrett .50cal (iw5_barrett_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_barrett_ads_acog_fire"] = 5,
     ["viewmodel_barrett_fire"] = 11,

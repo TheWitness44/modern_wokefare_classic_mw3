@@ -1,5 +1,3 @@
--- G36C 30-round magazine conversion for the G36KV SAW (mg_iw5_mg36).
----@diagnostic disable: undefined-global
 ATTACHMENT.Base = "att_magazine"
 ATTACHMENT.Name = "30 Round Mag"
 ATTACHMENT.Description = "Converts the G36KV SAW to the G36C's 30-round magazine and faster reload, improving ADS speed to 300 ms."
@@ -78,7 +76,6 @@ function ATTACHMENT:Stats(weapon)
     weapon.Primary.DefaultClip = 120
     weapon.Primary.MaxAmmo = 180
     apply30RndAnims(weapon.Animations, G36_RELOAD, G36_RELOAD_EMPTY)
-    -- Use the foregrip-blended 30-round reload sequences and keep the -80ms ADS delta when Grip is equipped
     if weapon.GhostsAnimationSets and weapon.GhostsAnimationSets.grip then
         weapon.GhostsAnimationSets = table.Copy(weapon.GhostsAnimationSets)
         apply30RndAnims(weapon.GhostsAnimationSets.grip, G36_GRIP_RELOAD, G36_GRIP_RELOAD_EMPTY)

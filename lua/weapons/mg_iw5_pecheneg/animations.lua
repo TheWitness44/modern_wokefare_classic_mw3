@@ -1,7 +1,5 @@
 AddCSLuaFile()
 
--- Authentic MW3 (IW5) animations for PKP Pecheneg (MW3) (18 compiled sequences).
-
 local function snd(name)
     return function(self) self:DoSound(Sound("mwc_iw5." .. name)) end
 end

@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's Model 1887 (MW3) (iw5_1887_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_model1887_ads_fire"] = 12,
     ["viewmodel_model1887_ads_rechamber"] = 35,

@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's MSR (iw5_msr_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_msr_fire"] = 7,
     ["viewmodel_msr_idle"] = 1,

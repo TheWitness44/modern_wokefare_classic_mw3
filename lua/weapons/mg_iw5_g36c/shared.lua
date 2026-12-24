@@ -286,7 +286,6 @@ local function BaseClass()
     return weapons.GetStored("mwc_base")
 end
 
--- Keep the G36C's welded iron sights intact when optics are equipped.
 function SWEP:IsBodygroupAllowed(bgName)
     if bgName == "sight" then return false end
     return BaseClass().IsBodygroupAllowed(self, bgName)

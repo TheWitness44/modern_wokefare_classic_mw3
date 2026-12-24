@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's AS50 (iw5_as50_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_as50_ads_acog_fire"] = 5,
     ["viewmodel_as50_fire"] = 11,

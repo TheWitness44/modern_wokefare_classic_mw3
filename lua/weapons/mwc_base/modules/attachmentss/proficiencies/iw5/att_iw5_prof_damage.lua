@@ -1,4 +1,3 @@
--- MW3 Damage proficiency (specialty_moredamage): increases shotgun pellet damage by 40% (level.bulletDamageMod = 0.4).
 ATTACHMENT.Base = "att_iw5_proficiency"
 ATTACHMENT.Name = "Damage"
 ATTACHMENT.Description = "Increased pellet damage."

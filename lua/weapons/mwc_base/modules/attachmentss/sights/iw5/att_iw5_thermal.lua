@@ -1,4 +1,3 @@
--- MW3's Thermal Scope (viewmodel_thermal_scope / weapon_thermal_scope) through the shared 3x+ thermal RT optic pipeline.
 ATTACHMENT.Base = "att_optic"
 ATTACHMENT.Magnification = 6
 ATTACHMENT.Name = "Thermal Scope (MW3)"

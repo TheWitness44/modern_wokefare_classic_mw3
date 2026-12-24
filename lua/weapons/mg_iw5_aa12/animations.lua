@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- MW3's AA-12 (MW3) (iw5_aa12_mp) animations & authentic IW5 timers.
 local FRAMES = {
     ["viewmodel_aa12_fire"] = 14,
     ["viewmodel_aa12_fire_ads"] = 14,
