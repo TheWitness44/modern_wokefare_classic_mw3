@@ -1,0 +1,18 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_thermal/thermal_scope_scanlines"
+    "$color2" "[1 1 1]"
+    "$translucent" "1"
+    "$additive" "1"
+    "$model" "1"
+    "$nocull" "1"
+    "Proxies"
+    {
+        "TextureScroll"
+        {
+            "texturescrollvar" "$basetexturetransform"
+            "texturescrollrate" "4.0"
+            "texturescrollangle" "90"
+        }
+    }
+}

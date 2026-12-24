@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_mk14_scope/overlay"
+    "$translucent" "1"
+    "$ignorez" "1"
+}

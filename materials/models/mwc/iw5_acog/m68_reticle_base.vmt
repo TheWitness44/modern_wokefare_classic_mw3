@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_acog/m68_reticle_base"
+    "$translucent" "1"
+    "$model" "1"
+    "$nocull" "1"
+}

@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_mk46/mk46_alpha"
+    "$bumpmap" "models/mwc/iw5_mk46/mk46_n"
+    "$alphatest" "1"
+    "$phong" "1"
+    "$phongboost" "0.45"
+    "$phongexponent" "24"
+    "$phongfresnelranges" "[0.2 0.5 1]"
+}

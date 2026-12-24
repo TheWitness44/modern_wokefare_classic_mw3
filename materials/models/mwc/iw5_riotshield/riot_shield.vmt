@@ -1,0 +1,12 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_riotshield/weapon_riot_shield_col"
+    "$bumpmap" "models/mwc/iw5_riotshield/weapon_riot_shield_nml"
+    "$phong" "1"
+    "$phongboost" "3"
+    "$phongexponent" "24"
+    "$phongfresnelranges" "[0.2 0.5 4]"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.1 0.1 0.1]"
+    "$envmapfresnel" "1"
+}

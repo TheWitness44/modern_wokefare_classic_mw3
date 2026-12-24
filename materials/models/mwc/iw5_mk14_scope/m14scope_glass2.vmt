@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_mk14_scope/weapon_m14ebr_iw5_scope_glass"
+    "$model" "1"
+    "$nocull" "1"
+    "$translucent" "1"
+    "$color2" "[0.947308 0.082283 0]"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.05 0.06 0.07]"
+}

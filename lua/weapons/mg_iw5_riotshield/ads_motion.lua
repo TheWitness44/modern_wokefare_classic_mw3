@@ -1,0 +1,3 @@
+AddCSLuaFile()
+
+SWEP.AdsMotions = nil

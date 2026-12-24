@@ -1,0 +1,15 @@
+{
+  "title": "[MWC] - Call of Duty: Modern Warfare 3 Pack",
+  "type": "weapon",
+  "tags": [
+    "fun",
+    "realism"
+  ],
+  "ignore": [
+    "docs/*",
+    "*.md",
+    ".git/*",
+    ".gitignore",
+    "*.bak"
+  ]
+}

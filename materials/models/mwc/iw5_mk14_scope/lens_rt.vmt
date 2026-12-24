@@ -1,0 +1,10 @@
+// RT-writable lens plug for MW3's MK14 scope (att_iw5_mk14_scope, c_iw5_mk14_scope_hide): att_optic puts its
+// clear render target into this material's $basetexture at runtime; the scope's glass is only the placeholder
+// until the first lens update.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_mk14_scope/weapon_m14ebr_iw5_scope_glass"
+    "$model" "1"
+    "$translucent" "1"
+    "$nocull" "1"
+}

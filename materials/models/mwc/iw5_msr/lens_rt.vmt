@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw4_acog/weapon_acog_lens2_col"
+    "$model" "1"
+    "$translucent" "1"
+    "$nocull" "1"
+}

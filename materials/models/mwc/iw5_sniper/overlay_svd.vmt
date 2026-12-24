@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_sniper/overlay_svd"
+    "$translucent" "1"
+    "$ignorez" "1"
+    "$nocull" "1"
+}

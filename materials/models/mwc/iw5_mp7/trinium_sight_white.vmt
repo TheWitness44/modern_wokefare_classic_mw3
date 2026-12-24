@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/iw5_mp7/trinium_sight_white"
+    "$translucent" "1"
+    "$nocull" "1"
+}
