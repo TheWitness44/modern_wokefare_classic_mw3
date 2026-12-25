@@ -30,7 +30,7 @@ function ATTACHMENT:PostProcess(weapon)
     BaseClass.PostProcess(self, weapon)
     local secondary = weapon.Secondary
     secondary.Bullet = nil
-    secondary.Projectile = {Class = "mg_m320_grenade", Speed = SPEED, ArmTime = ARM_DISTANCE / SPEED}
+    secondary.Projectile = {Class = "mwc_m320_grenade", Speed = SPEED, ArmTime = ARM_DISTANCE / SPEED}
     secondary.Cone = {Hip = 0, Increase = 0, Max = 0}
     secondary.TranslateAnimations = {
         Holster = "Underbarrel_Holster", Draw = "Underbarrel_Draw", Equip = "Underbarrel_Draw",
