@@ -242,7 +242,7 @@ SWEP.AmmoBelt = {
 }
 
 SWEP.Shell = "mwc_shelleject_762"
-SWEP.ShellEject = {View = "iw4:shellejects/rifle_view", World = "iw4:shellejects/rifle"}
+SWEP.ShellEject = {View = "iw4:shellejects/saw_view", World = "iw4:shellejects/saw"}
 
 SWEP.ProceduralMoveBob = true
 SWEP.ProceduralIdleSway = true
