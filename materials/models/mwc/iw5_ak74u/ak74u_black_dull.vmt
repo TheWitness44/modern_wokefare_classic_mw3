@@ -1,12 +1,13 @@
 "VertexLitGeneric"
 {
     "$basetexture" "models/mwc/iw5_ak74u/ak74u_black"
-    "$bumpmap" "models/mwc/iw5_ak74u/ak74u_black_n"
+    "$bumpmap" "models/mwc/iw5_ak74u/mtl_weapon_ak74u_black_n"
     "$phong" "1"
-    "$phongboost" "0.45"
+    "$phongboost" "3"
     "$phongexponent" "24"
-    "$phongfresnelranges" "[0.2 0.5 1]"
+    "$phongfresnelranges" "[0.2 0.5 2]"
     "$envmap" "env_cubemap"
-    "$envmaptint" "[0.01 0.01 0.01]"
+    "$envmaptint" "[0.03 0.03 0.03]"
+    "$normalmapalphaenvmapmask" "1"
     "$nocull" "1"
 }

@@ -1,11 +1,12 @@
 "VertexLitGeneric"
 {
     "$basetexture" "models/mwc/iw5_m320/m320_col"
-    "$bumpmap" "models/mwc/iw5_m320/m320_nml"
+    "$bumpmap" "models/mwc/iw5_m320/weapon_m320_n"
     "$phong" "1"
-    "$phongboost" "0.7"
-    "$phongexponent" "26"
-    "$phongfresnelranges" "[0.2 0.5 1]"
+    "$phongboost" "1.5"
+    "$phongfresnelranges" "[0.2 0.5 2]"
+    "$phongexponent"    "24"
     "$envmap" "env_cubemap"
-    "$envmaptint" "[0.02 0.02 0.02]"
+    "$envmaptint" "[0.01 0.01 0.01]"
+    "$normalmapalphaenvmapmask" "1"
 }

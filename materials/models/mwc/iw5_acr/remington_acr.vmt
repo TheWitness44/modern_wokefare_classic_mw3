@@ -1,11 +1,12 @@
 "VertexLitGeneric"
 {
     "$basetexture" "models/mwc/iw5_acr/remington_acr"
-    "$bumpmap" "models/mwc/iw5_acr/remington_acr_n"
+    "$bumpmap" "models/mwc/iw5_acr/weapon_remington_acr_n"
+    "$phongexponenttexture" "models/mwc/iw5_acr/weapon_remington_acr_exp"
     "$phong" "1"
-    "$phongboost" "0.45"
-    "$phongexponent" "24"
-    "$phongfresnelranges" "[0.2 0.5 1]"
+    "$phongboost" "2"
+    "$phongfresnelranges" "[0.2 0.5 4]"
     "$envmap" "env_cubemap"
     "$envmaptint" "[0.01 0.01 0.01]"
+    "$normalmapalphaenvmapmask" "1"
 }

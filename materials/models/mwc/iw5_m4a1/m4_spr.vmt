@@ -1,11 +1,13 @@
 "VertexLitGeneric"
 {
     "$basetexture" "models/mwc/iw5_m4a1/m4_spr"
-    "$bumpmap" "models/mwc/iw5_m4a1/m4_spr_n"
+    "$bumpmap" "models/mwc/iw5_m4a1/weapon_m4_spr_n"
     "$phong" "1"
-    "$phongboost" "0.45"
-    "$phongexponent" "24"
-    "$phongfresnelranges" "[0.2 0.5 1]"
+    "$phongboost" "6"
+    "$phongexponent" "48"
+    "$phongfresnelranges" "[0.2 0.5 2]"
     "$envmap" "env_cubemap"
-    "$envmaptint" "[0.01 0.01 0.01]"
+    "$envmaptint" "[0.03 0.03 0.03]"
+    "$normalmapalphaenvmapmask" "1"
+    "$nocull" "1"
 }

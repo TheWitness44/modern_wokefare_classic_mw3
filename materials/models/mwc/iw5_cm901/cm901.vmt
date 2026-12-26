@@ -1,11 +1,12 @@
 "VertexLitGeneric"
 {
     "$basetexture" "models/mwc/iw5_cm901/cm901"
-    "$bumpmap" "models/mwc/iw5_cm901/cm901_n"
+    "$bumpmap" "models/mwc/iw5_cm901/weapon_cm901_n"
     "$phong" "1"
-    "$phongboost" "0.45"
-    "$phongexponent" "24"
-    "$phongfresnelranges" "[0.2 0.5 1]"
+    "$phongboost" "2"
+    "$phongfresnelranges" "[0.2 0.5 2]"
+    "$phongexponent"    "24"
     "$envmap" "env_cubemap"
     "$envmaptint" "[0.01 0.01 0.01]"
+    "$normalmapalphaenvmapmask" "1"
 }
