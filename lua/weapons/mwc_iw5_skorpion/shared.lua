@@ -159,6 +159,8 @@ SWEP.AkimboStats = {
 
 SWEP.Shell = "mwc_shelleject_9mm"
 SWEP.ShellEject = {View = "iw4:shellejects/pistol_view", World = "iw4:shellejects/pistol"}
+SWEP.EjectPoints = {eject = Vector(4.2, 0, 2.55)}
+SWEP.EjectAngles = {eject = Angle(-60, -90, 0)}
 
 SWEP.ProceduralMoveBob = true
 SWEP.ProceduralIdleSway = true

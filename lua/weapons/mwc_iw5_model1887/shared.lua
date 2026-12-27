@@ -137,6 +137,8 @@ SWEP.UniversalSightMounts = {
 
 SWEP.Shell = "mwc_shelleject_12g"
 SWEP.ShellEject = {View = "iw4:shellejects/shotgun_view", World = "iw4:shellejects/shotgun"}
+SWEP.EjectPoints = {eject = Vector(2.87, 0, 2.45)}
+SWEP.EjectAngles = {eject = Angle(-52, -102, 0)}
 
 SWEP.ProceduralMoveBob = true
 SWEP.ProceduralIdleSway = true

@@ -243,6 +243,8 @@ SWEP.AmmoBelt = {
 
 SWEP.Shell = "mwc_shelleject_762"
 SWEP.ShellEject = {View = "iw4:shellejects/saw_view", World = "iw4:shellejects/saw"}
+SWEP.EjectPoints = {eject = Vector(8.1, 1.4, 1.8)}
+SWEP.EjectAngles = {eject = Angle(-30, 90, 0)}
 
 SWEP.ProceduralMoveBob = true
 SWEP.ProceduralIdleSway = true
